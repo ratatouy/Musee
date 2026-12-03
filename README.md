@@ -3,3 +3,4 @@
 ## Participant.es
 - Léandre BODO
 - Flora VALLET
+- Axel DURAND

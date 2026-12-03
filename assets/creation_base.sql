@@ -53,5 +53,5 @@ INSERT INTO REALISATION VALUES
 */
 
 
-SELECT * FROM CATEGORIE;
-SELECT * from realisation;
+-- SELECT * FROM CATEGORIE;
+-- SELECT * from realisation;

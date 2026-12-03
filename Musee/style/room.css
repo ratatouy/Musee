@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100dvw;
+    height: 100dvh;
+}
+
+.content {
+    background-image: url("../../assets/piedestal-fenetre.jpeg");
+    background-repeat: no-repeat; /* sinon l'image se répète dans les bordures */
+    background-position: center; /* image centrée */
+    background-size: 100% 100%; /* image entière, à la taille maximale */
+
+    width: min(100vw, calc(100dvh * 1562 / 878));
+
+    aspect-ratio: 1562 / 878;
+
+    position: relative;
+}
+
+.main_img {
+    position: absolute;
+    bottom: 45%;
+    width: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(3px 10px 5px #222);
+}
+
+@keyframes float {
+    0% {
+        transform: translateX(-50%) translatey(0px);
+    }
+    50% {
+        transform: translateX(-50%) translatey(-10px);
+    }
+    100% {
+        transform: translateX(-50%) translatey(0px);
+    }
+}
+
+.title {
+    position: absolute;
+    top: 59%;
+    left: 47.4%;
+    width: 6.2%;
+    height: 6.3%;
+    color: var(--background);
+    font-size: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.description {
+    position: absolute;
+    top: 35%;
+    left: 62%;
+    width: 25%;
+    color: black;
+    font-size: 15px;
+    border: var(--segondary) solid 5px;
+    opacity: 2px;
+    padding: 5px;
+}

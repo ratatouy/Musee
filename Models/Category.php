@@ -26,23 +26,26 @@ class CategoryRepository extends Repository {
     public function readN($n) {
 
         //recupere les n premieres lignes de la table categorie
-        $qry = "SELECT * FROM CATEGORIE LIMIT ?";
+        $qry = "SELECT * FROM CATEGORIE LIMIT :n";
         $stt = $this->pdo->prepare($qry);
-        $parametre = [$n];
+        $parametre = [":n" => "$n"];
 
         $stt->setFetchMode( PDO::FETCH_CLASS, 'Category' );
-        $stt->execute($parametre);
+        $stt->bindValue(':n', (int) $n, PDO::PARAM_INT);
+        $stt->execute();
         return $stt->fetchAll();
     }
 
     public function search($q, $n) {
         //voir LIKE   $q est le motif
-        $qry = "SELECT * FROM Categorie WHERE nom_categorie LIKE '%?%' LIMIT ?";
+        $qry = "SELECT * FROM CATEGORIE WHERE nom_categorie LIKE :q LIMIT :n";
         $stt = $this->pdo->prepare($qry);
 
-        $param = [$q, $n];
+        $param = ["q" => "%$q%"];
         $stt->setFetchMode( PDO::FETCH_CLASS, 'Category' );
-        $stt->execute($parametre);
+        $stt->bindValue(':q', "%$q%", PDO::PARAM_STR);
+        $stt->bindValue(':n', (int) $n, PDO::PARAM_INT);
+        $stt->execute();
         
         return $stt->fetchAll();
 

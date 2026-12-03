@@ -11,7 +11,6 @@ main {
 
 aside {
   font-family: system-ui, sans-serif;
-  max-width: 24rem;
   padding-right: 2.5rem;
 }
 
@@ -21,11 +20,12 @@ aside {
 }
 
 .timeline {
-  background-color: #fff;
-  position: absolute;
+  background: var(--background);
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
+  width: 20rem;
 }
 
 .timeline.invisible {
@@ -45,7 +45,7 @@ aside {
   bottom: 0;
   left: 0.5rem;
   width: 2px;
-  background: #25737d;
+  background: var(--segondary);
 }
 
 .event {
@@ -63,16 +63,16 @@ aside {
   left: 0;
   width: 1rem;
   height: 1rem;
-  border: 3px solid #25737d;
+  border: 3px solid var(--segondary);
   border-radius: 50%;
-  background: #fff;
+  background: var(--background);
   box-sizing: border-box;
 }
 
 .event time {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #25737d;
+  color:var(--segondary);
 }
 
 .event h2 {
@@ -83,13 +83,13 @@ aside {
 /* Apparition au défilement, seulement si le JavaScript a pu s'exécuter. */
 .event.invisible {
   opacity: 0;
-  transform: translateY(1.5rem);
+  transform: translateY(-1.5rem);
   transition: opacity 0.6s, transform 0.6s;
 }
 
 .event.visible {
   opacity: 1;
-  transform: translateY(-1.5rem);
+  transform: translateY(1.5rem);
   transition: opacity 0.6s, transform 0.6s;
 }
 

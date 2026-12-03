@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap");
+
+:root {
+    --primary: #5db965;
+    --segondary: #2b3a33;
+    --background: #cee7d1;
+}
+
+/*
+
+utilisation : var(--primary)
+
+*/
+
+body {
+    background-color: var(--background);
+    font-family: "Unbounded";
+    color: var(--segondary);
+}

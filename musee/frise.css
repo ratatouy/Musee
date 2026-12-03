@@ -1,0 +1,76 @@
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La ligne verticale. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.5rem;
+  width: 2px;
+  background: #25737d;
+}
+
+.event {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2.5rem;
+}
+
+/* Le point sur la ligne. */
+.event::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid #25737d;
+  border-radius: 50%;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.event time {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #25737d;
+}
+
+.event h2 {
+  margin: 0.25rem 0;
+  font-size: 1.25rem;
+}
+
+/* Apparition au défilement, seulement si le JavaScript a pu s'exécuter. */
+.event.invisible {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.event.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respecte le réglage « réduire les animations » du système. */
+@media (prefers-reduced-motion: reduce) {
+  .event {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -3,16 +3,8 @@
 require_once("Model.php");
 
 class Category {
-    private int $id;
-    private string $nom;
-
-    public function getId() {
-        return $this->id;
-    }
-
-    public function getName() {
-        return $this->nom;
-    }
+    public int $id = 1;
+    public string $nom = "john";
 };
 
 class CategoryRepository extends Repository {

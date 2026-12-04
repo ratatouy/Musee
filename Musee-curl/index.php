@@ -1,4 +1,5 @@
 <?php
+ERROR_REPORTING(0);
 
 require_once("affichage.php");
 require_once("../Models/Realisation.php");

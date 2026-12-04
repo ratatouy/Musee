@@ -13,7 +13,7 @@ class Repository {
         $this->env = parse_ini_file('../.env');
 
         $sgbd = "mysql";
-        $host = "localhost";
+        $host = $this->env["HOST"];
         $port = 3306;
         $charset = "UTF8";
         $user = $this->env["USER"];
@@ -37,5 +37,3 @@ class Repository {
     }
 
 }
-
-

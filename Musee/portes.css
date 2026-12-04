@@ -4,10 +4,35 @@ html, body {
     height: 100%;
 }
 
+body {
+    background-image: url("../assets/darkmoon_art-space-3197606.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
 .body_portes {
     min-height: 100vh;
     display: flex;
     align-items: center;
+    transform: translateY(9.4vh);
+}
+
+
+
+
+.bande_categ {
+    position: absolute;
+    top: 20vh;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 5vw;
+}
+
+.bande_categ div {
+    background-color: rgb(189, 114, 29, 0.6);
+    border-radius: 20%;
 }
 
 .bande_portes {
@@ -15,19 +40,18 @@ html, body {
     justify-content: center;
     align-items: center;
     width: 100%;
-    gap: 13vw;
+    gap: 5vw;
 }
 
 .porte {
+    cursor: pointer;
     width: 10vw;
     aspect-ratio: 3 / 5;
-
-    background-color: rgb(47, 142, 32);
-
     border-top-left-radius: 10%;
     border-top-right-radius: 10%;
 }
 
-.porte:hover {
-    background-color: rgb(236, 177, 104);
+
+.porte img{
+    width: 10vw;
 }

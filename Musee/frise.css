@@ -9,28 +9,30 @@ main {
   font-family: system-ui, sans-serif;
 }
 
-aside {
+aside.frise {
   font-family: system-ui, sans-serif;
   padding-right: 2.5rem;
+  height: 100%;
 }
 
-.menuT {
-  position:relative;
-  left: 0%;
-}
 
 .timeline {
+  height: 99%;
   background: var(--background);
-  position: relative;
+  position: absolute;
   margin: 0;
   padding: 0;
   list-style: none;
   width: 20rem;
+  left: 11%;
+  top: 0%;
+  overflow-y: auto
 }
 
 .timeline.invisible {
+  height: 100%;
   background: transparent;
-  position: relative;
+  position: absolute;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -39,6 +41,7 @@ aside {
 
 /* La ligne verticale. */
 .timeline::before {
+  height: 100%;
   content: "";
   position: absolute;
   top: 0;

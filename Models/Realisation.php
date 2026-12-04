@@ -37,7 +37,7 @@ class RealisationRepository extends Repository {
         $stmt->setFetchMode( PDO::FETCH_CLASS, 'Realisation' );
         $stmt->bindValue(':n', (int) $n, PDO::PARAM_INT);
         $stmt->execute();
-        return $stmt->fetch();
+        return $stmt->fetchAll();
     }
 
     public function readByCategory($catId, $n) {

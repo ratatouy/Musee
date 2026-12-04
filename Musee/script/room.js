@@ -36,11 +36,11 @@ function load(i) {
         document.querySelector(".auteur").innerText = data[i].auteur;
     }
 
-    if (data[i].text_tony == undefined) text_list = [];
-    else text_list = [data[i].text_tony];
+    if (data[i].text_tony != undefined) {
+        text_list = [data[i].text_tony];
+        message(text_list[0]);
+    }
     document.querySelector(".description p").innerText = data[i].description_image;
-
-    message(text_list[0]);
 }
 
 function load_by_id(id) {

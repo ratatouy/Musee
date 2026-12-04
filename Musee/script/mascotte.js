@@ -1,8 +1,15 @@
-var status = "A";
-var id = 1;
-var i_text = 0;
+function update_dino(){
+    var a = 1;
+    var b = 13
+    status = "A";
+    var id = Math.floor(Math.random() * (b - a + 1)) + a;;
+    var i_text = 0;
 
-let text_list = ["Coucou toi !", "Comment ça va ?"];
+    var text_list = ["Coucou toi !", "Comment ça va ?"];
+    console.log("dino update");
+}
+
+update_dino();
 
 window.onload = () => {
     document.querySelector("#mascotte").src = "../assets/mascotte/" + id + "/A.png";

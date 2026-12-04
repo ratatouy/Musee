@@ -15,12 +15,14 @@ window.addEventListener("load", () => {
         if (current_i == data.length - 1) current_i = 0;
         else current_i++;
         load(current_i);
+        update_dino();
     });
 
     document.querySelector(".left_arrow").addEventListener("click", () => {
         if (current_i == 0) current_i = data.length - 1;
         else current_i--;
         load(current_i);
+        update_dino();
     });
 });
 

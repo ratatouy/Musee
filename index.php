@@ -1,12 +1,14 @@
 <?php
-
 $user_agent = $_SERVER["HTTP_USER_AGENT"];
 if(str_contains($user_agent, 'curl')) {
-    echo "curl";
+    header('Location: Musee-curl/index.php', true, 307);
+    
     exit();
+}else {
+    header('Location: Musee/');
+    exit();
+
 }
 
-header('Location: Musee/');
-exit();
 
 ?>

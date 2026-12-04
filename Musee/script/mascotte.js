@@ -36,26 +36,28 @@ function change_status(status) {
 }
 
 function message(text) {
-    clearInterval(intervalle);
-    console.log(text);
-    let i = 0;
-    document.querySelector(".bulle_mascotte").textContent = "";
-    intervalle = setInterval(() => {
-        document.querySelector(".bulle_mascotte").style.display = "block";
-        document.querySelector(".bulle_mascotte").textContent += text[i];
-        i++;
+    if (text != undefined && text != "undefined") {
+        clearInterval(intervalle);
+        console.log(text);
+        let i = 0;
+        document.querySelector(".bulle_mascotte").textContent = "";
+        intervalle = setInterval(() => {
+            document.querySelector(".bulle_mascotte").style.display = "block";
+            document.querySelector(".bulle_mascotte").textContent += text[i];
+            i++;
 
-        if (i >= text.length) {
-            clearInterval(intervalle); // on arrête quand tout est affiché
+            if (i >= text.length) {
+                clearInterval(intervalle); // on arrête quand tout est affiché
 
-            setTimeout(() => {
-                document.querySelector(".bulle_mascotte").style.display = "none";
-            }, 2000);
+                setTimeout(() => {
+                    document.querySelector(".bulle_mascotte").style.display = "none";
+                }, 2000);
 
-            setTimeout(() => {
-                i_text++;
-                if (i_text < text_list.length) message(text_list[i_text]);
-            }, 2500);
-        }
-    }, 100);
+                setTimeout(() => {
+                    i_text++;
+                    if (i_text < text_list.length) message(text_list[i_text]);
+                }, 2500);
+            }
+        }, 100);
+    }
 }

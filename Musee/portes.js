@@ -12,7 +12,7 @@ elts_portes.forEach((elt_porte) => {
         console.log("Porte sélectionnée :", id_page);
 
         // Envoyer l'id dans l'URL
-        window.location.href = "/room.php?category_id=" + encodeURIComponent(id_page);
+        window.location.href = "room.php?category_id=" + encodeURIComponent(id_page);
 
     });
 

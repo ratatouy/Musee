@@ -17,6 +17,7 @@
 
 <body>
     <div class="content">
+
         <img class="main_img" src="../assets/casque.png" alt="">
         <div class="title">Casque</div>
         <div class="description">
@@ -28,6 +29,9 @@
         </div>
         <img id="mascotte">
         <div class="bulle_mascotte"></div>
+
+        <img class="left_arrow" src="../assets/left.svg" alt="">
+        <img class="right_arrow" src="../assets/right.svg" alt="">
     </div>
 </body>
 

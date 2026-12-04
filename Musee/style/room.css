@@ -76,3 +76,21 @@ body {
     padding: 5px;
     margin: 0;
 }
+
+.left_arrow {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5%;
+    cursor: pointer;
+}
+
+.right_arrow {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5%;
+    cursor: pointer;
+}

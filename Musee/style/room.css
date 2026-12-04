@@ -9,7 +9,7 @@ body {
 }
 
 .content {
-    background-image: url("../../assets/piedestal-fenetre.jpeg");
+    background-image: url("../../assets/piedestal-fenetre.jpg");
     background-repeat: no-repeat; /* sinon l'image se répète dans les bordures */
     background-position: center; /* image centrée */
     background-size: 100% 100%; /* image entière, à la taille maximale */
@@ -46,9 +46,9 @@ body {
 .title {
     position: absolute;
     top: 59%;
-    left: 47.4%;
-    width: 6.2%;
-    height: 6.3%;
+    left: 46.9%;
+    width: 7.5%;
+    height: 8.1%;
     color: var(--background);
     font-size: 10px;
     display: flex;
@@ -93,4 +93,25 @@ body {
     transform: translateY(-50%);
     width: 5%;
     cursor: pointer;
+}
+
+.bulle_mascotte {
+    display: none;
+    position: absolute;
+    bottom: 18%;
+    right: 18%;
+    background-color: var(--segondary);
+    color: var(--background);
+    border-radius: 5px;
+    padding: 0.8%;
+    font-size: 10px;
+}
+
+.bulle_mascotte::after {
+    position: absolute;
+    right: -10px;
+    top: 0;
+    content: "▶";
+    color: var(--segondary);
+    font-size: 15px;
 }

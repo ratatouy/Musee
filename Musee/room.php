@@ -28,7 +28,7 @@
                 illo ex!</p>
         </div>
         <img id="mascotte">
-        <div class="bulle_mascotte"></div>
+        <div class="bulle_mascotte">Coucou !</div>
 
         <img class="left_arrow" src="../assets/left.svg" alt="">
         <img class="right_arrow" src="../assets/right.svg" alt="">

@@ -4,6 +4,7 @@ window.addEventListener("load", () => {
     console.log("feur");
     fetch("../Action/ReadRealisation.php?category=" + category_id).then((result) => {
         result.json().then((data_) => {
+            console.log(data_);
             data = data_;
             load(current_i);
         });
@@ -25,6 +26,10 @@ window.addEventListener("load", () => {
 function load(i) {
     document.querySelector(".title").innerText = data[i].nom_image;
     document.querySelector(".main_img").src = data[i].lien_image;
-    document.querySelector(".auteur").innerText = data[i].auteur;
+    if (data[i].auteur == "" || data[i].auteur == null) document.querySelector(".auteur").style.display = "none";
+    else {
+        document.querySelector(".auteur").style.display = "block";
+        document.querySelector(".auteur").innerText = data[i].auteur;
+    }
     document.querySelector(".description p").innerText = data[i].description_image;
 }

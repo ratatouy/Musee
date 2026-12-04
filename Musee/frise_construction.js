@@ -9,7 +9,7 @@ window.onload = () => {
     //console.log("feur");
     fetch("../Action/ReadRealisation.php?" ).then((result) => {
         result.json().then((data) => {
-            console.log(data);
+            //console.log(data);
             data.sort((a, b) => a.date_image.localeCompare(b.date_image));
 
             let body = document.querySelector('body');
@@ -45,7 +45,7 @@ window.onload = () => {
             body.prepend(aside);
 
             timeline = document.querySelector('.timeline');
-            console.log(timeline);
+            //console.log(timeline);
 
             timeline.addEventListener("click",function(){
             document.querySelectorAll('.event').forEach((event) => {event.classList.toggle('invisible'); event.classList.toggle('visible');});

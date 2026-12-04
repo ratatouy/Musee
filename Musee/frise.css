@@ -9,7 +9,7 @@ main {
   font-family: system-ui, sans-serif;
 }
 
-aside {
+aside.frise {
   font-family: system-ui, sans-serif;
   padding-right: 2.5rem;
 }

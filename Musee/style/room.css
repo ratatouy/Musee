@@ -115,3 +115,21 @@ body {
     color: var(--segondary);
     font-size: 15px;
 }
+h1 {
+    position: absolute;
+    top: 2%;
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    text-decoration: underline;
+    font-size: 35px;
+}
+
+#back {
+    position: absolute;
+    bottom: 2%;
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--segondary);
+}

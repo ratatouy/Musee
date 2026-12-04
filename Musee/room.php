@@ -1,3 +1,14 @@
+<?php
+
+$cat = array(
+    1 => "2006-2016",
+    2 => "2016-2026",
+    3 => "2026-2036",
+    4 => "2036-2046"
+)
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,7 +27,7 @@
     <script src="script/mascotte.js"></script>
     <script src="frise_construction.js"></script>
     <script>
-        <?php
+    <?php
         if(isset($_GET["ind"])) echo "load(" . $_GET["ind"] . ")";
         ?>
     </script>
@@ -25,20 +36,24 @@
 <body>
     <div class="content">
 
-        <img class="main_img" src="../assets/casque.png" alt="">
-        <div class="title">Casque</div>
-        <div class="description">
-            <div class="auteur">Auteur</div>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sit est illum neque non ab
-                nam praesentium velit expedita nulla mollitia dolore, perspiciatis dolorum illo iure eaque! In
-                perferendis
-                illo ex!</p>
-        </div>
-        <img id="mascotte">
-        <div class="bulle_mascotte">Coucou !</div>
+        <h1><?= $cat[$_GET['category_id']] ?></h1>
+        <a id="back" href="portes.html">
+            <- Retour au menu</a>
 
-        <img class="left_arrow" src="../assets/left.svg" alt="">
-        <img class="right_arrow" src="../assets/right.svg" alt="">
+                <img class="main_img" src="../assets/casque.png" alt="">
+                <div class="title">Casque</div>
+                <div class="description">
+                    <div class="auteur">Auteur</div>
+                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sit est illum neque non ab
+                        nam praesentium velit expedita nulla mollitia dolore, perspiciatis dolorum illo iure eaque! In
+                        perferendis
+                        illo ex!</p>
+                </div>
+                <img id="mascotte">
+                <div class="bulle_mascotte">Coucou !</div>
+
+                <img class="left_arrow" src="../assets/left.svg" alt="">
+                <img class="right_arrow" src="../assets/right.svg" alt="">
     </div>
 </body>
 

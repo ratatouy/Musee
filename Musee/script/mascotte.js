@@ -2,6 +2,8 @@ var id;
 var status = "";
 var i_text = 0;
 
+var intervalle;
+
 function update_dino() {
     var a = 1;
     var b = 12;
@@ -34,10 +36,11 @@ function change_status(status) {
 }
 
 function message(text) {
+    clearInterval(intervalle);
     console.log(text);
     let i = 0;
     document.querySelector(".bulle_mascotte").textContent = "";
-    const intervalle = setInterval(() => {
+    intervalle = setInterval(() => {
         document.querySelector(".bulle_mascotte").style.display = "block";
         document.querySelector(".bulle_mascotte").textContent += text[i];
         i++;

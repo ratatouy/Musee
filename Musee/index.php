@@ -5,6 +5,16 @@
     <meta charset="utf-8">
     <title>Entree</title>
     <link rel="stylesheet" href="style_entree.css" />
+    <script src="script/mascotte.js"></script>
+    <link rel="stylesheet" href="style/mascotte.css" />
+
+    <script>
+    window.addEventListener("load", () => {
+        document.body.addEventListener("click", () => {
+            window.location = "portes.html";
+        });
+    });
+    </script>
 </head>
 
 <body>

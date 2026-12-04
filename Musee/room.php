@@ -30,7 +30,7 @@ $cat = array(
     window.addEventListener("load", () => {
         setTimeout(() => {
             <?php
-        if(isset($_GET["ind"])) echo "load(" . $_GET["ind"] . ")";
+        if(isset($_GET["ind"])) echo "load_by_id(" . $_GET["ind"] . ")";
         ?>
         }, 1000);
 

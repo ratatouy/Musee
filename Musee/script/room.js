@@ -36,3 +36,11 @@ function load(i) {
     }
     document.querySelector(".description p").innerText = data[i].description_image;
 }
+
+function load_by_id(id) {
+    for (let i = 0; i < data.length; i++) {
+        if (data[i].id_realisation == id) {
+            load(i);
+        }
+    }
+}

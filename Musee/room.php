@@ -8,11 +8,18 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style/room.css">
     <link rel="stylesheet" href="style/mascotte.css">
+    <link rel="stylesheet" href="frise.css">
     <script>
     var category_id = <?= $_GET['category_id'] ?>;
     </script>
     <script src="script/room.js"></script>
     <script src="script/mascotte.js"></script>
+    <script src="frise_construction.js"></script>
+    <script>
+        <?php
+        if(isset($_GET["ind"])) echo "load(" . $_GET["ind"] . ")";
+        ?>
+    </script>
 </head>
 
 <body>

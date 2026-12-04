@@ -12,7 +12,7 @@ window.onload = () => {
             //console.log(data);
             data.sort((a, b) => a.date_image.localeCompare(b.date_image));
 
-            let body = document.querySelector('body');
+            let body = document.querySelector('.content');
 
             let aside = document.createElement('aside');
             aside.classList.add("frise");
@@ -24,6 +24,7 @@ window.onload = () => {
             let  time;
             let h2;
             let p;
+            let a;
 
             data.forEach(element => {
                 li = document.createElement('li');
@@ -34,7 +35,13 @@ window.onload = () => {
                 time.textContent = element.date_image;
                 li.append(time);
                 h2 = document.createElement('h2');
-                h2.textContent = element.nom_image;
+                a = document.createElement('a');
+                a.textContent = element.nom_image;
+                a.setAttribute("href", "room.php?category_id=" + element.categorie.id_categorie + "&ind=" + data.indexOf(element));
+                h2.append(a);
+
+                //data.indexOf(element);
+                
                 li.append(h2);
                 p = document.createElement('p');
                 p.textContent = element.description_image;

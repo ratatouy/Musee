@@ -4,6 +4,7 @@ window.addEventListener("load", () => {
     console.log("feur");
     fetch("../Action/ReadRealisation.php?category=" + category_id).then((result) => {
         result.json().then((data_) => {
+            data_.sort((a, b) => a.date_image.localeCompare(b.date_image));
             console.log(data_);
             data = data_;
             load(current_i);

@@ -1,5 +1,6 @@
 var current_i = 0;
 var data = null;
+var text_tony = [];
 window.addEventListener("load", () => {
     console.log("feur");
     fetch("../Action/ReadRealisation.php?category=" + category_id).then((result) => {
@@ -34,7 +35,11 @@ function load(i) {
         document.querySelector(".auteur").style.display = "block";
         document.querySelector(".auteur").innerText = data[i].auteur;
     }
+
+    text_list = [data[i].text_tony];
     document.querySelector(".description p").innerText = data[i].description_image;
+
+    message(text_list[0]);
 }
 
 function load_by_id(id) {

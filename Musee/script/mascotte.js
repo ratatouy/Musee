@@ -54,5 +54,5 @@ function message(text) {
                 if (i_text < text_list.length) message(text_list[i_text]);
             }, 2500);
         }
-    }, 150);
+    }, 100);
 }

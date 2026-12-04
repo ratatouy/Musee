@@ -1,29 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Page des portes</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="portes.css" />
+        <script defer src="portes.js"></script>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page des portes</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="portes.css">
-    <script defer src="portes.js"></script>
-</head>
+        <script src="script/mascotte.js"></script>
+        <link rel="stylesheet" href="style/mascotte.css" />
 
-<body class="body_portes">
-    <div class="bande_categ">
-        <div><h3>2006-2016</h3></div>
-        <div><h3>2017-2026</h3></div>
-        <div><h3>2027-2036</h3></div>
-        <div><h3>2037-2046</h3></div>
-    </div>
+        <script>
+            var text_list = ["Choisissez la décennie dont vous souhaitez découvrir les inventions et les avancées sociales !"];
+        </script>
+    </head>
 
-    <div class="bande_portes">
-        <div class="porte" id="1"><img src="../assets/porte.jpg" alt="image de porte"/></div>  
-        <div class="porte" id="2"><img src="../assets/porte.jpg" alt="image de porte"/></div>
-        <div class="porte" id="3"><img src="../assets/porte.jpg" alt="image de porte"/></div>
-        <div class="porte" id="4"><img src="../assets/porte.jpg" alt="image de porte"/></div>
-    </div>
-</body>
+    <body class="body_portes">
+        <div class="bande_categ">
+            <div><h3>2006-2016</h3></div>
+            <div><h3>2017-2026</h3></div>
+            <div><h3>2027-2036</h3></div>
+            <div><h3>2037-2046</h3></div>
+        </div>
 
+        <div class="bande_portes">
+            <div class="porte" id="1"><img src="../assets/porte.jpg" alt="image de porte" /></div>
+            <div class="porte" id="2"><img src="../assets/porte.jpg" alt="image de porte" /></div>
+            <div class="porte" id="3"><img src="../assets/porte.jpg" alt="image de porte" /></div>
+            <div class="porte" id="4"><img src="../assets/porte.jpg" alt="image de porte" /></div>
+        </div>
+        <img id="mascotte" />
+        <div class="bulle_mascotte">Coucou !</div>
+    </body>
 </html>

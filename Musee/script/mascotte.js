@@ -4,7 +4,7 @@ var i_text = 0;
 
 function update_dino() {
     var a = 1;
-    var b = 13;
+    var b = 12;
     status = "A";
     id = Math.floor(Math.random() * (b - a + 1)) + a;
     i_text = 0;

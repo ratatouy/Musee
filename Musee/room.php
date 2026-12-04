@@ -27,9 +27,14 @@ $cat = array(
     <script src="script/mascotte.js"></script>
     <script src="frise_construction.js"></script>
     <script>
-    <?php
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            <?php
         if(isset($_GET["ind"])) echo "load(" . $_GET["ind"] . ")";
         ?>
+        }, 1000);
+
+    });
     </script>
 </head>
 

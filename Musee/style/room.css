@@ -3,6 +3,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: line;
     width: 100dvw;
     height: 100dvh;
 }
@@ -58,12 +59,20 @@ body {
 
 .description {
     position: absolute;
-    top: 35%;
+    top: 20%;
     left: 62%;
     width: 25%;
     color: black;
     font-size: 15px;
     border: var(--segondary) solid 5px;
-    opacity: 2px;
+}
+
+.description .auteur {
+    border-bottom: var(--segondary) solid 5px;
     padding: 5px;
+}
+
+.description p {
+    padding: 5px;
+    margin: 0;
 }

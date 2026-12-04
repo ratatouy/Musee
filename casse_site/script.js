@@ -17,6 +17,7 @@ function detruireTuile(t) {
     t.style.pointerEvents = "none";
     t.style.transition = "opacity 0.2s";
     t.style.opacity = 0;
+    t.setAttribute("out", "true");
     setTimeout(() => t.remove(), 200); // retire du DOM après le fondu
 }
 
@@ -29,10 +30,10 @@ async function init() {
 
     const echelle = Math.max(window.devicePixelRatio || 1, 2); // au moins 2x
     /*canvas = await html2canvas(document.body, {
-        useCORS: true,
-        scale: echelle,
-    });
-    */
+ useCORS: true,
+ scale: echelle,
+ });
+ */
 
     canvas = await htmlToImage.toCanvas(document.documentElement, {
         pixelRatio: echelle,
@@ -61,11 +62,12 @@ async function init() {
             // Taille d'affichage en pixels CSS (le canvas peut être mis à l'échelle par devicePixelRatio)
             const ratio = canvas.width / document.documentElement.clientWidth;
             t.style.cssText = `
-            position:absolute;
-            left:${(x * w) / ratio}px; top:${(y * h) / ratio}px;
-            width:${w / ratio}px; height:${h / ratio}px;
-            border: solid black 1px;
-            `;
+ position:absolute;
+ left:${(x * w) / ratio}px; top:${(y * h) / ratio}px;
+ width:${w / ratio}px; height:${h / ratio}px;
+ border: solid black 1px;
+ `;
+            t.setAttribute("out", "false");
             conteneur.appendChild(t);
             tuiles.push(t);
         }
@@ -75,9 +77,9 @@ async function init() {
     canvasJeu.width = window.innerWidth;
     canvasJeu.height = window.innerHeight;
     canvasJeu.style.cssText = `
-        position:fixed; inset:0; z-index:10000;
-        pointer-events:none;
-    `;
+ position:fixed; inset:0; z-index:10000;
+ pointer-events:none;
+ `;
     document.body.appendChild(canvasJeu);
     ctx = canvasJeu.getContext("2d");
 
@@ -121,11 +123,18 @@ window.addEventListener("keyup", (e) => {
     if (e.key.startsWith("Arrow")) touches[e.key] = false;
 });
 
+function gagne() {
+    return tuiles.reduce((acc, t) => {
+        if (t.getAttribute("out") !== "true") return false;
+        return acc;
+    }, true);
+}
+
 function boucle() {
-    if (perdu) {
+    if (perdu || gagne()) {
         const lose_text = document.createElement("p");
         lose_text.style.fontSize = "40px";
-        lose_text.innerText = "Vous avez perdu !";
+        lose_text.innerText = `Vous avez ${perdu ? "perdu" : "gagné"} !`;
         lose_text.style.position = "absolute";
         lose_text.style.left = "50%";
         lose_text.style.top = "50%";
@@ -136,13 +145,24 @@ function boucle() {
         btn.style.fontSize = "40px";
         btn.innerText = "Quitter";
         btn.style.position = "absolute";
+        btn.style.zIndex = 10000000000000000;
         btn.style.left = "50%";
         btn.style.top = "60%";
         btn.style.transform = "translate(-50%,-50%)";
         btn.addEventListener("click", () => {
-            document.querySelector(".content").style.opacity = "1";
+            //document.querySelector(".content").style.opacity = "0";
+            lose_text.remove();
+            btn.remove();
+            document.querySelectorAll("canvas").forEach((t) => t.remove());
+            document.querySelector("#tiles_container").remove();
+            document.querySelector(".content").style.opacity = 1;
+            enCours = false;
+            perdu = false;
+            balle.x = 300;
+            balle.y = 300;
         });
         document.body.appendChild(lose_text);
+        document.body.appendChild(btn);
     } else {
         if (touches.ArrowLeft) bloc.x -= bloc.vitesse;
         if (touches.ArrowRight) bloc.x += bloc.vitesse;

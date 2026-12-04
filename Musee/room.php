@@ -1,10 +1,10 @@
 <?php
 
 $cat = array(
-    1 => "2006-2016",
-    2 => "2016-2026",
-    3 => "2026-2036",
-    4 => "2036-2046"
+ 1 => "2006-2016",
+ 2 => "2016-2026",
+ 3 => "2026-2036",
+ 4 => "2036-2046"
 )
 
 ?>
@@ -26,12 +26,14 @@ $cat = array(
     <script src="script/room.js"></script>
     <script src="script/mascotte.js"></script>
     <script src="frise_construction.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+    <script src="../casse_site/script.js"></script>
     <script>
     window.addEventListener("load", () => {
         setTimeout(() => {
             <?php
-        if(isset($_GET["ind"])) echo "load_by_id(" . $_GET["ind"] . ")";
-        ?>
+ if(isset($_GET["ind"])) echo "load_by_id(" . $_GET["ind"] . ")";
+ ?>
         }, 1000);
 
     });
@@ -53,6 +55,8 @@ $cat = array(
                         nam praesentium velit expedita nulla mollitia dolore, perspiciatis dolorum illo iure eaque! In
                         perferendis
                         illo ex!</p>
+
+                    <button id="start">Casser la page</button>
                 </div>
                 <img id="mascotte">
                 <div class="bulle_mascotte">Coucou !</div>

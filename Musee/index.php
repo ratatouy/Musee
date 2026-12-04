@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <title>Entree</title>
+    <link rel="stylesheet" href="style_entree.css" />
 </head>
 
 <body>
-    <h1>test</h1>
+    <img id="mascotte">
+    <div class="bulle_mascotte">Coucou !</div>
 </body>
 
 </html>
